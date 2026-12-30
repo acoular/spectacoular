@@ -164,7 +164,7 @@ bf_plot.add_tools(
             ('mic', '@channels'),
         ],
         mode='mouse',
-        renderers=[bf_image, mic_layout._glyph_renderer],  # noqa: SLF001
+        renderers=[bf_image, mic_layout.glyph_renderer],
     )
 )
 

@@ -21,6 +21,9 @@ authors:
   - given-names: "Simon"
     family-names: "Jekosch"
     affiliation: "Department of Engineering Acoustics, TU Berlin"
+  - given-names: "Junhao"
+    family-names: "Chen"
+    affiliation: "SIGS, Tsinghua University"
 identifiers:
   - description: "spectacoular: all versions"
     type: "doi"
