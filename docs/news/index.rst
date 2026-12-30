@@ -4,6 +4,10 @@ What's new
 Upcoming
 ------------------------
 
+**Improvements**
+
+  - expose public ``MicGeomComponent.glyph_renderer`` and ``PowerSpectraSetCSM.frequencies`` properties to eliminate remaining ``SLF001`` private-member accesses in ``src/``
+
 26.08
 ------------------------
 

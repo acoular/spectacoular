@@ -56,7 +56,7 @@ class BeamformerFreqTime(ac.BeamformerTime, ac.TimeOut):
         fdata = PowerSpectraSetCSM(
             block_size=self.source.block_size,
             sample_freq=self.source.sample_freq,
-            _fftfreq=self.source.fftfreq(),
+            frequencies=self.source.fftfreq(),
             indices=self.source.indices,
         )
         self.beamformer.freq_data = fdata
@@ -64,6 +64,6 @@ class BeamformerFreqTime(ac.BeamformerTime, ac.TimeOut):
         # self.beamformer.r_diag = self.r_diag
         for csm in self.source.result(num):
             fdata.csm = csm
-            fdata._fftfreq = self.source.fftfreq()  # noqa: SLF001
+            fdata.frequencies = self.source.fftfreq()
             fdata.indices = self.source.indices
             yield self.beamformer.result

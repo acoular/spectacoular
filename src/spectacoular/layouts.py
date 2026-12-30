@@ -97,6 +97,15 @@ class MicGeomComponent(BaseSpectacoular):
 
     _glyph_renderer = Instance(bokeh.models.renderers.GlyphRenderer)
 
+    #: Read-only Bokeh glyph renderer created once presenter and figure are bound.
+    glyph_renderer = Property(
+        depends_on='_glyph_renderer',
+        desc='Bokeh glyph renderer for the microphone geometry',
+    )
+
+    def _get_glyph_renderer(self):
+        return self._glyph_renderer
+
     def _mirror_x_axis(self, event):
         """Flip the x-axis view of the scatter plot when the button is toggled."""
         del event

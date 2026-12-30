@@ -162,6 +162,12 @@ class PowerSpectraSetCSM(ac.PowerSpectra):
 
     _fftfreq = CArray()
 
+    #: Frequency values corresponding to the provided cross spectral matrix.
+    frequencies = Property(
+        depends_on='_fftfreq',
+        desc='frequency values for the provided cross spectral matrix',
+    )
+
     csm = CArray(dtype=complex)
 
     #: Array with a sequence of indices for all frequencies
@@ -182,6 +188,12 @@ class PowerSpectraSetCSM(ac.PowerSpectra):
         depends_on=['csm', 'sample_freq'],
     )
 
+    def _get_frequencies(self):
+        return self._fftfreq
+
+    def _set_frequencies(self, value):
+        self._fftfreq = value
+
     def _get_num_channels(self):
         return self.csm.shape[1]
 
@@ -198,7 +210,7 @@ class PowerSpectraSetCSM(ac.PowerSpectra):
         f : ndarray
             Array of length *block_size/2+1* containing the sample frequencies.
 
-        Now _fftfreq has to be set by calling instance!
+        Now :attr:`frequencies` has to be set by the calling instance.
         """
         return self._fftfreq
         # return abs(fft.fftfreq(self.block_size, 1./self.sample_freq)\
